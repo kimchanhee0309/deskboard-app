@@ -1,98 +1,182 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function AdminHomeScreen() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <SafeAreaView style={styles.screen}>
+      <StatusBar style="dark" />
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.brand}>DeskBoard</Text>
+          <Text style={styles.subtitle}>내 공간을 위한 작은 화면</Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.intro}>
+          <Text style={styles.eyebrow}>디스플레이 관리</Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <Text style={styles.title}>내 화면에{"\n"}무엇을 띄워볼까요?</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          <Text style={styles.description}>
+            아이패드를 연결하고, 원하는 문구와 화면을 보내보세요.
+          </Text>
+        </View>
+
+        <View style={styles.card}>
+          <View style={styles.badge}>
+            <Text style={styles.badgeText}>연결된 기기 없음</Text>
+          </View>
+
+          <Text style={styles.cardTitle}>첫 번째 디스플레이를 연결해요</Text>
+
+          <Text style={styles.description}>
+            연결한 화면의 콘텐츠와 적용 상태를 여기서 관리할 수 있어요.
+          </Text>
+
+          <Pressable
+            disabled
+            accessibilityRole="button"
+            accessibilityState={{ disabled: true }}
+            style={styles.disabledButton}
+          >
+            <Text style={styles.disabledButtonText}>기기 연결 · 준비 중</Text>
+          </Pressable>
+        </View>
+
+        <View style={styles.previewCard}>
+          <Text style={styles.eyebrow}>먼저 둘러보기</Text>
+
+          <Text style={styles.cardTitle}>아이패드에는 이렇게 보여요</Text>
+
+          <Text style={styles.description}>
+            디스플레이에 표시할 문구의 예시를 확인해보세요.
+          </Text>
+
+          <Link href="/display" asChild>
+            <Pressable
+              style={({ pressed }) => [
+                styles.primaryButton,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={styles.primaryButtonText}>
+                디스플레이 미리보기 →
+              </Text>
+            </Pressable>
+          </Link>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#F4F6FA",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+  content: {
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    padding: 24,
+    paddingBottom: 48,
+    gap: 24,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  header: {
+    paddingVertical: 12,
+    gap: 6,
+  },
+  brand: {
+    color: "#2563EB",
+    fontSize: 24,
+    fontWeight: "800",
+  },
+  subtitle: {
+    color: "#64748B",
+    fontSize: 14,
+  },
+  intro: {
+    paddingVertical: 12,
+    gap: 12,
+  },
+  eyebrow: {
+    color: "#2563EB",
+    fontSize: 13,
+    fontWeight: "700",
   },
   title: {
-    textAlign: 'center',
+    color: "#0F172A",
+    fontSize: 34,
+    fontWeight: "800",
+    lineHeight: 46,
   },
-  code: {
-    textTransform: 'uppercase',
+  description: {
+    color: "#64748B",
+    fontSize: 15,
+    lineHeight: 25,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  card: {
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    backgroundColor: "#FFFFFF",
+    padding: 24,
+    gap: 16,
+  },
+  badge: {
+    alignSelf: "flex-start",
+    borderRadius: 20,
+    backgroundColor: "#F1F5F9",
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  badgeText: {
+    color: "#475569",
+    fontSize: 12,
+    fontWeight: "600",
+  },
+  cardTitle: {
+    color: "#0F172A",
+    fontSize: 21,
+    fontWeight: "700",
+    lineHeight: 30,
+  },
+  disabledButton: {
+    minHeight: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 14,
+    backgroundColor: "#E2E8F0",
+    padding: 14,
+  },
+  disabledButtonText: {
+    color: "#64748B",
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  previewCard: {
+    borderRadius: 24,
+    backgroundColor: "#EAF1FF",
+    padding: 24,
+    gap: 16,
+  },
+  primaryButton: {
+    minHeight: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 14,
+    backgroundColor: "#2563EB",
+    padding: 14,
+  },
+  primaryButtonText: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  pressed: {
+    opacity: 0.8,
   },
 });
